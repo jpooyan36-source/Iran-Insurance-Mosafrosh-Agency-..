@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بیمه ایران - نمایندگی مسفروش</title>
+
+    <style>
+        body {
+            font-family: "Tahoma";
+            background: #f5f5f5;
+            margin: 0;
+            color: #222;
+        }
+
+        /* آرم شناور شبیه ChatGPT اما آرم بیمه ایران */
+        .floating-logo {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            width: 80px; /* اندازه متوسط */
+            height: 80px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/c/c8/Iran_insurance_logo.svg') no-repeat center center;
+            background-size: contain;
+            z-index: 999;
+        }
+
+        /* مخفی کردن لوگو در موبایل */
+        @media (max-width: 750px){
+            .floating-logo {
+                display: none;
+            }
+        }
+
+        header {
+            background: linear-gradient(#055d2b, #033a1a);
+            color: white;
+            text-align: center;
+            padding: 28px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-logo {
+            width: 95px;
+            margin-right: 12px;
+        }
+
+        nav {
+            background-color: #055d2b;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 900px;
+            margin: auto;
+            padding-top: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 18px;
+            margin-top: 18px;
+            border-radius: 9px;
+            border-right: 7px solid #055d2b;
+        }
+
+        .section h2 {
+            color: #055d2b;
+            margin-top: 0;
+        }
+
+        /* سوالات - باز و بسته شونده */
+        .faq button {
+            width: 100%;
+            background: #055d2b;
+            color: white;
+            cursor: pointer;
+            padding: 11px;
+            border: none;
+            margin-top: 6px;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .answer {
+            display: none;
+            padding: 8px;
+            background: #e5f1e7;
+            margin-top: 4px;
+            border-radius: 6px;
+        }
+
+        footer {
+            background: #033a1a;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .contact {
+            background: #c5e7d2;
+            padding: 18px;
+            border-radius: 9px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- آرم بیمه ایران کنار سایت - فقط دسکتاپ -->
+<div class="floating-logo"></div>
+
+<header>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c8/Iran_insurance_logo.svg" class="header-logo">
+    <h1>نمایندگی بیمه ایران - مسفروش</h1>
+</header>
+
+<nav>
+    <a href="#benefits">مزایا</a>
+    <a href="#faq">سوالات</a>
+    <a href="#contact">تماس</a>
+</nav>
+
+<div class="container">
+
+    <div class="section">
+        <h2>چرا بیمه عمر ایران؟</h2>
+        <p>بیمه عمر بهترین پشتوانه برای آینده خانواده، سرمایه‌گذاری و پوشش بیماری‌ها می‌باشد.</p>
+    </div>
+
+    <div class="section" id="benefits">
+        <h2>مزایای بیمه عمر</h2>
+        <ul>
+            <li>وام بدون ضامن از اندوخته</li>
+            <li>پوشش بیماری های خاص</li>
+            <li>سرمایه مناسب در زمان بازنشستگی</li>
+            <li>معاف از مالیات</li>
+            <li>پوشش فوت و از کار افتادگی</li>
+        </ul>
+    </div>
+
+    <div class="section faq" id="faq">
+        <h2>سوالات پر تکرار</h2>
+
+        <button onclick="toggleAnswer('a1')">بیمه عمر از چه سنی امکان پذیر است؟</button>
+        <div class="answer" id="a1">از بدو تولد تا ۷۰ سالگی.</div>
+
+        <button onclick="toggleAnswer('a2')">آیا امکان افزایش مبلغ وجود دارد؟</button>
+        <div class="answer" id="a2">هر سال امکان افزایش یا کاهش مبلغ بیمه وجود دارد.</div>
+
+        <button onclick="toggleAnswer('a3')">وام بدون ضامن است؟</button>
+        <div class="answer" id="a3">بله از اندوخته شخص پرداخت می‌شود.</div>
+    </div>
+
+    <div class="section contact" id="contact">
+        <h2>تماس با ما</h2>
+        <p><strong>شماره تماس:</strong> ۰۹۱۳۴۷۲۷۲۳۸</p>
+        <p><strong>اینستاگرام:</strong> @BIMEIRANM</p>
+        <p><strong>آدرس:</strong> کاشان – خیابان رجایی – پاساژ نجفی‌زاده</p>
+    </div>
+
+</div>
+
+<footer>
+    نمایندگی رسمی بیمه ایران - مسفروش
+</footer>
+
+<script>
+function toggleAnswer(id) {
+    let x = document.getElementById(id);
+    x.style.display = (x.style.display === "block" ? "none" : "block");
+}
+</script>
+
+</body>
+</html>
